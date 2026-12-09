@@ -18,7 +18,7 @@ use std::collections::HashMap;
 use std::io::Write;
 use std::path::Path;
 
-use gp_feed::{DEPTH, Date, Event, Kind};
+use gp_feed::{Date, Event, Kind};
 
 pub const MAGIC: &[u8; 4] = b"GPR1";
 pub const VERSION: u32 = 1;
@@ -98,17 +98,17 @@ fn encode_event(out: &mut Vec<u8>, inst: u32, e: &Event) {
     for v in [e.ltq, e.cum_volume, e.oi] {
         out.extend_from_slice(&v.to_le_bytes());
     }
-    for i in 0..DEPTH {
-        out.extend_from_slice(&e.bid_px[i].to_le_bytes());
+    for v in e.bid_px {
+        out.extend_from_slice(&v.to_le_bytes());
     }
-    for i in 0..DEPTH {
-        out.extend_from_slice(&e.bid_qty[i].to_le_bytes());
+    for v in e.bid_qty {
+        out.extend_from_slice(&v.to_le_bytes());
     }
-    for i in 0..DEPTH {
-        out.extend_from_slice(&e.ask_px[i].to_le_bytes());
+    for v in e.ask_px {
+        out.extend_from_slice(&v.to_le_bytes());
     }
-    for i in 0..DEPTH {
-        out.extend_from_slice(&e.ask_qty[i].to_le_bytes());
+    for v in e.ask_qty {
+        out.extend_from_slice(&v.to_le_bytes());
     }
     debug_assert_eq!(out.len() - start, EVENT_LEN);
 }
